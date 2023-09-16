@@ -7,6 +7,7 @@
     - [pg_onnx_list_session()](#pg_onnx_list_session)
     - [pg_onnx_create_session(TEXT, TEXT)](#pg_onnx_create_sessiontext-text)
     - [pg_onnx_execute(TEXT, TEXT, JSONB)](#pg_onnx_executetext-text-jsonb)
+    - [pg_onnx_destroy_session(TEXT, TEXT, JSONB)](#pg_onnx_destroy_sessiontext-text-jsonb)
 
 ----
 
@@ -177,7 +178,7 @@ FROM pg_onnx_create_session('sample_model', 'v20230101')
 ### pg_onnx_execute(TEXT, TEXT, JSONB)
 
 - Execute the ONNX session.
-- Create an ONNX session if it doesn't exist.
+- ${\color{red}Create an ONNX session if it doesn't exist.}$
 - Parameters
     - `name(TEXT)`: Model name
     - `version(TEXT)`: Model version
