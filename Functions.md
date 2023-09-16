@@ -6,7 +6,7 @@
 - [ONNX Session Functions](#onnx-session-functions)
     - [pg_onnx_create_session(TEXT, TEXT)](#pg_onnx_create_sessiontext-text)
     - [pg_onnx_describe_session(TEXT, TEXT)](#pg_onnx_describe_sessiontext-text)
-    - [pg_onnx_execute_session(TEXT, TEXT, JSONB)](#pg_onnx_executetext-text-jsonb)
+    - [pg_onnx_execute_session(TEXT, TEXT, JSONB)](#pg_onnx_execute_sessiontext-text-jsonb)
     - [pg_onnx_destroy_session(TEXT, TEXT, JSONB)](#pg_onnx_destroy_sessiontext-text-jsonb)
     - [pg_onnx_list_session()](#pg_onnx_list_session)
 
