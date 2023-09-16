@@ -199,3 +199,25 @@ SELECT pg_onnx_execute('sample_model', 'v20230101', '{
  {"output": [[0.7488641738891602], [0.8607008457183838], [0.9725375175476074]]}
 (1 row)
 ```
+
+----
+
+### pg_onnx_destroy_session(TEXT, TEXT, JSONB)
+
+- Destroy the ONNX session. Clean up unused ONNX sessions. 
+- Parameters
+    - `name(TEXT)`: Model name
+    - `version(TEXT)`: Model version
+- Returns
+    - boolean: `true` if the model is successfully destroyed, `false` otherwise.
+
+```sql
+SELECT pg_onnx_destroy_session('sample_model', 'v20230101');
+```
+
+```
+ pg_onnx_destroy_session 
+-------------------------
+ t
+(1 row)
+```
