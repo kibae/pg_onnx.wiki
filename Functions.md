@@ -5,6 +5,7 @@
     - [pg_onnx_inspect_model_bin(BYTEA)](#pg_onnx_inspect_model_binbytea)
 - [ONNX Session Functions](#onnx-session-functions)
     - [pg_onnx_create_session(TEXT, TEXT)](#pg_onnx_create_sessiontext-text)
+    - [pg_onnx_describe_session(TEXT, TEXT)](#pg_onnx_describe_sessiontext-text)
     - [pg_onnx_execute(TEXT, TEXT, JSONB)](#pg_onnx_executetext-text-jsonb)
     - [pg_onnx_destroy_session(TEXT, TEXT, JSONB)](#pg_onnx_destroy_sessiontext-text-jsonb)
     - [pg_onnx_list_session()](#pg_onnx_list_session)
@@ -137,6 +138,36 @@ FROM pg_onnx_inspect_model_bin(
 ```sql
 SELECT *
 FROM pg_onnx_create_session('sample_model', 'v20230101')
+```
+
+```
+    model     |  version  | created_at | last_executed_at | execution_count |                               inputs                               |           outputs           |     option      
+--------------+-----------+------------+------------------+-----------------+--------------------------------------------------------------------+-----------------------------+-----------------
+ sample_model | v20230101 | 1694803952 |                0 |               0 | {"x": "float32[-1,1]", "y": "float32[-1,1]", "z": "float32[-1,1]"} | {"output": "float32[-1,1]"} | {"cuda": false}
+(1 row)
+```
+
+----
+
+### pg_onnx_describe_session(TEXT, TEXT)
+
+- Gets information about an ONNX session.
+- Parameters
+    - `name(TEXT)`: Model name
+    - `version(TEXT)`: Model version
+- Returns session information(RECORD)
+    - `name(TEXT)`: Model name
+    - `version(TEXT)`: Model version
+    - `created_at(BIGINT)`: Session creation time
+    - `last_executed_at(BIGINT)`: Last execution time
+    - `execution_count(BIGINT)`: Number of executions
+    - `inputs(JSONB)`: Model input names with type and shape
+    - `outputs(JSONB)`: Model output names with type and shape
+    - `option(JSONB)`: Model options
+
+```sql
+SELECT *
+FROM pg_onnx_describe_session('sample_model', 'v20230101')
 ```
 
 ```
