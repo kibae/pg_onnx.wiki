@@ -1,13 +1,13 @@
 - [ONNX Model Functions](#onnx-model-functions)
     - [pg_onnx_import_model(TEXT, TEXT, BYTEA, JSONB, TEXT)](#pg_onnx_import_modeltext-text-bytea-jsonb-text)
+    - [pg_onnx_drop_model(TEXT, TEXT)](#pg_onnx_drop_modeltext-text)
     - [pg_onnx_list_model()](#pg_onnx_list_model)
     - [pg_onnx_inspect_model_bin(BYTEA)](#pg_onnx_inspect_model_binbytea)
-    - [pg_onnx_drop_model(TEXT, TEXT)](#pg_onnx_drop_modeltext-text)
 - [ONNX Session Functions](#onnx-session-functions)
-    - [pg_onnx_list_session()](#pg_onnx_list_session)
     - [pg_onnx_create_session(TEXT, TEXT)](#pg_onnx_create_sessiontext-text)
     - [pg_onnx_execute(TEXT, TEXT, JSONB)](#pg_onnx_executetext-text-jsonb)
     - [pg_onnx_destroy_session(TEXT, TEXT, JSONB)](#pg_onnx_destroy_sessiontext-text-jsonb)
+    - [pg_onnx_list_session()](#pg_onnx_list_session)
 
 ----
 
@@ -41,6 +41,27 @@ SELECT pg_onnx_import_model(
 ----------------------
  t
 (1 row)
+```
+
+----
+
+### pg_onnx_drop_model(TEXT, TEXT)
+
+- Drop imported model.
+- Parameters
+    - `name(TEXT)`: Model name
+    - `version(TEXT)`: Model version
+- Returns
+    - boolean: `true` if the model is successfully dropped, `false` otherwise.
+
+```sql
+SELECT pg_onnx_drop_model('sample_model', 'v20230101');
+```
+
+```
+ pg_onnx_drop_model 
+--------------------
+ t
 ```
 
 ----
@@ -95,55 +116,7 @@ FROM pg_onnx_inspect_model_bin(
 
 ----
 
-### pg_onnx_drop_model(TEXT, TEXT)
-
-- Drop imported model.
-- Parameters
-    - `name(TEXT)`: Model name
-    - `version(TEXT)`: Model version
-- Returns
-    - boolean: `true` if the model is successfully dropped, `false` otherwise.
-
-```sql
-SELECT pg_onnx_drop_model('sample_model', 'v20230101');
-```
-
-```
- pg_onnx_drop_model 
---------------------
- t
-```
-
-----
-
 ## ONNX Session Functions
-
-### pg_onnx_list_session()
-
-- List all active ONNX sessions.
-- Returns list of sessions(SETOF RECORD)
-    - `name(TEXT)`: Model name
-    - `version(TEXT)`: Model version
-    - `created_at(BIGINT)`: Session creation time
-    - `last_executed_at(BIGINT)`: Last execution time
-    - `execution_count(BIGINT)`: Number of executions
-    - `inputs(JSONB)`: Model input names with type and shape
-    - `outputs(JSONB)`: Model output names with type and shape
-    - `option(JSONB)`: Model options
-
-```sql
-SELECT *
-FROM pg_onnx_list_model();
-```
-
-```
-    model     |  version  | created_at | last_executed_at | execution_count |                               inputs                               |           outputs           |     option      
---------------+-----------+------------+------------------+-----------------+--------------------------------------------------------------------+-----------------------------+-----------------
- sample_model | v20230101 | 1694803952 |                0 |               0 | {"x": "float32[-1,1]", "y": "float32[-1,1]", "z": "float32[-1,1]"} | {"output": "float32[-1,1]"} | {"cuda": false}
-(1 row)
-```
-
-----
 
 ### pg_onnx_create_session(TEXT, TEXT)
 
@@ -205,7 +178,7 @@ SELECT pg_onnx_execute('sample_model', 'v20230101', '{
 
 ### pg_onnx_destroy_session(TEXT, TEXT, JSONB)
 
-- Destroy the ONNX session. Clean up unused ONNX sessions. 
+- Destroy the ONNX session. Clean up unused ONNX sessions.
 - Parameters
     - `name(TEXT)`: Model name
     - `version(TEXT)`: Model version
@@ -222,3 +195,31 @@ SELECT pg_onnx_destroy_session('sample_model', 'v20230101');
  t
 (1 row)
 ```
+
+----
+
+### pg_onnx_list_session()
+
+- List all active ONNX sessions.
+- Returns list of sessions(SETOF RECORD)
+    - `name(TEXT)`: Model name
+    - `version(TEXT)`: Model version
+    - `created_at(BIGINT)`: Session creation time
+    - `last_executed_at(BIGINT)`: Last execution time
+    - `execution_count(BIGINT)`: Number of executions
+    - `inputs(JSONB)`: Model input names with type and shape
+    - `outputs(JSONB)`: Model output names with type and shape
+    - `option(JSONB)`: Model options
+
+```sql
+SELECT *
+FROM pg_onnx_list_model();
+```
+
+```
+    model     |  version  | created_at | last_executed_at | execution_count |                               inputs                               |           outputs           |     option      
+--------------+-----------+------------+------------------+-----------------+--------------------------------------------------------------------+-----------------------------+-----------------
+ sample_model | v20230101 | 1694803952 |                0 |               0 | {"x": "float32[-1,1]", "y": "float32[-1,1]", "z": "float32[-1,1]"} | {"output": "float32[-1,1]"} | {"cuda": false}
+(1 row)
+```
+
