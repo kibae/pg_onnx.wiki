@@ -1,5 +1,3 @@
-# Functions
-
 - [ONNX Model Functions](#onnx-model-functions)
     - [pg_onnx_import_model(TEXT, TEXT, BYTEA, JSONB, TEXT)](#pg_onnx_import_modeltext-text-bytea-jsonb-text)
     - [pg_onnx_drop_model(TEXT, TEXT)](#pg_onnx_drop_modeltext-text)
